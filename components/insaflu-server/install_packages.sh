@@ -10,6 +10,13 @@ echo "Install package dependencies"
 yum -y install epel-release dnf-plugins-core
 yum config-manager --set-enabled crb
 
+# postgis is not in the default AppStream of AlmaLinux 9: it ships only in
+# the postgresql:16 module stream, which is off by default ("filtered out by
+# modular filtering"). Enabling that stream keeps postgis, postgresql and
+# postgresql-devel inside the AlmaLinux repositories, with no third-party
+# PostgreSQL repository (PGDG).
+yum -y module enable postgresql:16
+
 packages=(
     gdal
     gdal-devel
