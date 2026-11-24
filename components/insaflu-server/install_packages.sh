@@ -1,16 +1,14 @@
 #!/bin/bash
 # components/insaflu-server/install_packages.sh
-# Points yum at vault.centos.org and installs the system packages every later
+# Enables EPEL and CRB and installs the system packages every later
 # step builds against. This is its own script so the tool build stages can
 # start FROM the image it produces.
 
 set -e
 
-sed -i 's/mirrorlist/#mirrorlist/g' /etc/yum.repos.d/CentOS-*
-sed -i 's|#baseurl=http://mirror.centos.org/centos/$releasever|baseurl=https://archive.kernel.org/centos-vault/7.9.2009|g' /etc/yum.repos.d/CentOS-*
-
 echo "Install package dependencies"
-yum -y install epel-release
+yum -y install epel-release dnf-plugins-core
+yum config-manager --set-enabled crb
 
 packages=(
     gdal
@@ -41,16 +39,14 @@ packages=(
     perl-Module-Build
     perl-File-Slurp
     "perl-Test*"
-    python38
-    python38-pip
+    python3
+    python3-pip
     python3-devel
     gcc
     zlib-devel
     bzip2-devel
     xz-devel
-    python38-devel
     cmake
-    cmake3
     gcc-c++
     autoconf
     bzip2

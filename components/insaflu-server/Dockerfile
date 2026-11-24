@@ -1,5 +1,5 @@
 # components/insaflu-server/Dockerfile
-# INSaFLU built from source, CentOS 7, python 3.6.8 throughout.
+# INSaFLU built from source, AlmaLinux 9 (experiment, branch alma9-switchout).
 # Each script is copied immediately before the RUN that consumes it, together
 # with the data it moves out of /tmp_install. A single COPY of the whole build
 # context would make every edit invalidate every install step below it.
@@ -13,7 +13,7 @@
 # stage via install_sge_configure.sh. Build one stage alone with --target <name>.
 # fork: github.com/georgemarselis-nvi/insaflu-docker branch nvi-install
 
-FROM centos:7 AS emboss
+FROM almalinux:9 AS emboss
 
 RUN mkdir -p /tmp_install /software/extra_software
 
@@ -24,7 +24,7 @@ COPY software/EMBOSS-6.6.0/ /tmp_install/software/EMBOSS-6.6.0/
 COPY install_emboss.sh /tmp_install/
 RUN sh /tmp_install/install_emboss.sh
 
-FROM centos:7 AS bamtools
+FROM almalinux:9 AS bamtools
 
 RUN mkdir -p /tmp_install /software
 
@@ -34,7 +34,7 @@ RUN sh /tmp_install/install_packages.sh
 COPY install_bamtools.sh /tmp_install/
 RUN sh /tmp_install/install_bamtools.sh
 
-FROM centos:7 AS fastq-tools
+FROM almalinux:9 AS fastq-tools
 
 RUN mkdir -p /tmp_install /software
 
@@ -44,7 +44,7 @@ RUN sh /tmp_install/install_packages.sh
 COPY install_fastq-tools.sh /tmp_install/
 RUN sh /tmp_install/install_fastq-tools.sh
 
-FROM centos:7 AS mafft
+FROM almalinux:9 AS mafft
 
 RUN mkdir -p /tmp_install /software
 
@@ -54,7 +54,7 @@ RUN sh /tmp_install/install_packages.sh
 COPY install_mafft.sh /tmp_install/
 RUN sh /tmp_install/install_mafft.sh
 
-FROM centos:7 AS spades
+FROM almalinux:9 AS spades
 
 RUN mkdir -p /tmp_install /software
 
@@ -64,7 +64,7 @@ RUN sh /tmp_install/install_packages.sh
 COPY install_spades.sh /tmp_install/
 RUN sh /tmp_install/install_spades.sh
 
-FROM centos:7 AS rabbitqc
+FROM almalinux:9 AS rabbitqc
 
 RUN mkdir -p /tmp_install /software
 
@@ -74,7 +74,7 @@ RUN sh /tmp_install/install_packages.sh
 COPY install_rabbitqc_compile.sh /tmp_install/
 RUN sh /tmp_install/install_rabbitqc_compile.sh
 
-FROM centos:7 AS sge
+FROM almalinux:9 AS sge
 
 RUN mkdir -p /tmp_install /opt/sge
 
@@ -84,7 +84,7 @@ RUN sh /tmp_install/install_packages.sh
 COPY install_sge_compile.sh /tmp_install/
 RUN sh /tmp_install/install_sge_compile.sh
 
-FROM centos:7
+FROM almalinux:9
 LABEL authors="monsantopinheiro@gmail.com,daniel.sobral@insa.min-saude.pt"
 
 # version
